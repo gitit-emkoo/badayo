@@ -17,8 +17,7 @@
       "bundleIdentifier": "com.supportcoach.app"
     },
     "android": {
-      "package": "com.supportcoach.app",
-      "googleServicesFile": "./google-services.json"
+      "package": "com.supportcoach.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
