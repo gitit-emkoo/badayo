@@ -11,3 +11,5 @@ export async function fetchStatusBanner(): Promise<StatusBanner> {
   const response = await api.get('/v1/status/banner');
   return response.data;
 }
+
+

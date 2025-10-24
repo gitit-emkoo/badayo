@@ -15,3 +15,6 @@ export const collections = {
   formSpecs: db.collection('formSpecs'),
   userDrafts: db.collection('userDrafts')
 };
+
+
+

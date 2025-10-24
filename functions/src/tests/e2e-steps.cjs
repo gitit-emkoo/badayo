@@ -2,7 +2,7 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
 
 // Mock API base URL
-const API_BASE = 'http://127.0.0.1:4010';
+const API_BASE = 'https://us-central1-badayo.cloudfunctions.net/api';
 
 Given('a new user submits a valid profile', async function () {
   const profile = {

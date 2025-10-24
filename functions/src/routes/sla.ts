@@ -2,6 +2,7 @@
 interface Request {
   query: any;
   body: any;
+  header?(name: string): string | undefined;
 }
 
 interface Response {
@@ -16,7 +17,7 @@ interface Router {
 
 const router: Router = {} as Router;
 
-import { adminGuard } from '../middlewares/adminGuard';
+// import { adminGuard } from '../middlewares/adminGuard';
 import { slaMonitoring } from '../services/sla';
 
 // 상태 배너 조회
@@ -65,8 +66,18 @@ router.get('/v1/sla/metrics', async (req, res) => {
 });
 
 // SLA 지표 리셋 (admin 전용)
-router.post('/v1/sla/reset', adminGuard, async (req, res) => {
+router.post('/v1/sla/reset', async (req: Request, res: Response) => {
   try {
+    // adminGuard 로직 직접 구현
+    const key = req.header?.('x-admin-key');
+    if (!key || key !== process.env.ADMIN_KEY) {
+      return res.status(403).json({ 
+        code: 1002, 
+        message: 'unauthorized', 
+        details: { reason: 'admin_only' }
+      });
+    }
+    
     slaMonitoring.resetMetrics();
     res.json({ ok: true });
   } catch (error) {

@@ -55,7 +55,8 @@ export async function handleFormSpec(req: any, res: any) {
 export async function handleFormDraft(req: any, res: any) {
   try {
     const { noticeId, fields, progress } = req.body;
-    const uid = req.headers['x-user-id'] || 'test-user-' + Date.now();
+    // Firebase Auth 토큰에서 uid 추출
+    const uid = req.user?.uid || req.headers['x-user-id'] || 'test-user-' + Date.now();
     
     if (!noticeId || !fields) {
       return res.status(400).json({
@@ -120,7 +121,8 @@ export async function handleFormDraft(req: any, res: any) {
 export async function handleDocumentExport(req: any, res: any) {
   try {
     const { noticeId, format } = req.body;
-    const uid = req.headers['x-user-id'] || 'test-user-' + Date.now();
+    // Firebase Auth 토큰에서 uid 추출
+    const uid = req.user?.uid || req.headers['x-user-id'] || 'test-user-' + Date.now();
     
     if (!noticeId || !format) {
       return res.status(400).json({
@@ -153,7 +155,7 @@ export async function handleDocumentExport(req: any, res: any) {
       });
     }
     
-    const draft = draftSnapshot.docs[0].data();
+    // const draft = draftSnapshot.docs[0].data();
     
     // FormSpec 조회
     const formSpecSnapshot = await collections.formSpecs
@@ -169,7 +171,7 @@ export async function handleDocumentExport(req: any, res: any) {
       });
     }
     
-    const formSpec = formSpecSnapshot.docs[0].data();
+    // const formSpec = formSpecSnapshot.docs[0].data();
     
     // 문서 생성 (실제로는 문서 생성 서비스 호출)
     const startTime = Date.now();
@@ -181,6 +183,13 @@ export async function handleDocumentExport(req: any, res: any) {
     
     // 실제 구현에서는 여기서 문서 생성 서비스를 호출
     // await generateDocument(draft, formSpec, format);
+    
+    // 초안에 exportUrl 저장
+    const draftDoc = draftSnapshot.docs[0];
+    await draftDoc.ref.update({
+      exportUrl,
+      exportedAt: new Date().toISOString()
+    });
     
     // SLA 모니터링: 문서 내보내기 성공 및 지연 시간 기록
     const latencyMs = Date.now() - startTime;
@@ -202,6 +211,36 @@ export async function handleDocumentExport(req: any, res: any) {
     res.status(500).json({
       code: 5010,
       message: '문서 내보내기 중 오류가 발생했습니다',
+      details: error
+    });
+  }
+}
+
+// 사용자 초안 목록 조회 함수
+export async function handleUserDrafts(req: any, res: any) {
+  try {
+    // Firebase Auth 토큰에서 uid 추출
+    const uid = req.user?.uid || req.headers['x-user-id'] || 'test-user-consistent';
+    
+    // 사용자 초안 조회
+    const draftsSnapshot = await collections.userDrafts
+      .where('uid', '==', uid)
+      .get();
+    
+    const drafts = draftsSnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+    
+    logger.info(`Retrieved ${drafts.length} drafts for user ${uid}`);
+    
+    res.status(200).json(drafts);
+    
+  } catch (error) {
+    logger.error('User drafts error:', error);
+    res.status(500).json({
+      code: 5011,
+      message: '초안 목록 조회 중 오류가 발생했습니다',
       details: error
     });
   }

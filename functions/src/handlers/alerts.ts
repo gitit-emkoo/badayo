@@ -4,7 +4,7 @@ import { FCMService, AlertCopyService, ThrottlingService } from '../services/fcm
 // 알림 테스트 함수
 export async function handleAlertsTest(req: any, res: any) {
   try {
-    const { token, message, type } = req.body;
+    const { token, type } = req.body;
     
     if (!token) {
       return res.status(400).json({

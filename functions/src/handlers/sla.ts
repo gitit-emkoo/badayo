@@ -81,6 +81,16 @@ export async function handleSLAMetrics(req: any, res: any) {
 // SLA 지표 리셋 함수 (admin 전용)
 export async function handleSLAReset(req: any, res: any) {
   try {
+    // Admin Guard 검사
+    const adminKey = req.headers['x-admin-key'];
+    if (!adminKey || adminKey !== process.env.ADMIN_KEY) {
+      return res.status(403).json({
+        code: 4030,
+        message: '관리자 권한이 필요합니다',
+        details: 'x-admin-key header required'
+      });
+    }
+    
     slaMonitoring.resetMetrics();
     
     // 상태 배너를 healthy로 리셋

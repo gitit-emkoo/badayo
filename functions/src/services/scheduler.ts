@@ -1,20 +1,20 @@
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { logger } from 'firebase-functions';
 import { collections } from '../lib/firestore';
-import { FCMService, AlertCopyService, ThrottlingService } from './fcm';
+import { AlertCopyService, ThrottlingService } from './fcm';
 import { updateStatus } from '../engines/status';
 
 // 스케줄러 서비스 클래스
 export class SchedulerService {
-  private fcmService = new FCMService();
+  // private fcmService = new FCMService();
 
   // D-Day 알림 스케줄러 (매일 오전 9시)
   async scheduleDDayAlerts() {
     try {
       logger.info('Starting D-Day alerts scheduling...');
       
-      const now = new Date();
-      const today = now.toISOString().split('T')[0];
+      // const now = new Date();
+      // const today = now.toISOString().split('T')[0];
       
       // 모든 공고 조회
       const noticesSnapshot = await collections.notices.get();
@@ -195,7 +195,7 @@ export class SchedulerService {
 export const ddayAlertsScheduler = onSchedule({
   schedule: '0 9 * * *', // 매일 오전 9시
   timeZone: 'Asia/Seoul'
-}, async (event) => {
+}, async () => {
   const scheduler = new SchedulerService();
   await scheduler.scheduleDDayAlerts();
 });
@@ -203,7 +203,7 @@ export const ddayAlertsScheduler = onSchedule({
 export const changeAlertsScheduler = onSchedule({
   schedule: '0 14 * * *', // 매일 오후 2시
   timeZone: 'Asia/Seoul'
-}, async (event) => {
+}, async () => {
   const scheduler = new SchedulerService();
   await scheduler.scheduleChangeAlerts();
 });
@@ -211,7 +211,7 @@ export const changeAlertsScheduler = onSchedule({
 export const progressAlertsScheduler = onSchedule({
   schedule: '0 18 * * *', // 매일 오후 6시
   timeZone: 'Asia/Seoul'
-}, async (event) => {
+}, async () => {
   const scheduler = new SchedulerService();
   await scheduler.scheduleProgressAlerts();
 });

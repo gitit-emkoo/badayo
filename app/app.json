@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "SupportCoach",
+    "slug": "support-coach",
+    "version": "1.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.supportcoach.app"
+    },
+    "android": {
+      "package": "com.supportcoach.app",
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "apiBaseUrl": "https://us-central1-badayo.cloudfunctions.net/api",
+      "firebase": {
+        "projectId": "badayo",
+        "apiKey": "your-api-key-here",
+        "authDomain": "badayo.firebaseapp.com",
+        "storageBucket": "badayo.appspot.com",
+        "messagingSenderId": "your-sender-id",
+        "appId": "your-app-id"
+      }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#ffffff"
+        }
+      ]
+    ]
+  }
+}
+

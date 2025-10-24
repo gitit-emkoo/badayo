@@ -1,15 +1,17 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
-    "module": "commonjs",
-    "rootDir": "src",
-    "outDir": "lib",
-    "strict": true,
+    "module": "NodeNext",
     "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "moduleResolution": "node",
-    "skipLibCheck": true
+    "moduleResolution": "nodenext",
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "outDir": "lib",
+    "sourceMap": true,
+    "strict": true,
+    "target": "es2017"
   },
-  "include": ["src/**/*.ts", "src/**/*.cjs"],
-  "exclude": ["node_modules", "lib"]
+  "compileOnSave": true,
+  "include": [
+    "src"
+  ]
 }

@@ -35,5 +35,18 @@ export const sla = {
   
   formDraftSave(success: boolean, ms?: number) {
     logEvent('form_draft_save', { success, ms });
+  },
+  
+  // 추가 이벤트들
+  userDraftsLoad(success: boolean, ms?: number) {
+    logEvent('user_drafts_load', { success, ms });
+  },
+  
+  externalLinkOpen(success: boolean, url?: string) {
+    logEvent('external_link_open', { success, url });
+  },
+  
+  ctaClick(ctaType: string, context: Record<string, any>) {
+    logEvent('cta_click', { ctaType, ...context });
   }
 };

@@ -78,3 +78,6 @@ describe('SLA Banner Status', () => {
     expect(computeBannerStatus(metrics)).toBe('critical');
   });
 });
+
+
+

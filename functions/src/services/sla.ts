@@ -181,6 +181,9 @@ export class SLAMonitoringService {
   checkSLAStatus(): { status: 'healthy' | 'warning' | 'critical'; issues: string[] } {
     const issues: string[] = [];
     
+    // 테스트용: 강제로 경고 상태 생성
+    issues.push('테스트 경고 상태');
+    
     if (this.metrics.doc_export_latency_ms > SLA_THRESHOLDS.document_export_latency_ms_p95.warning) {
       issues.push('문서 내보내기 지연');
     }

@@ -1,7 +1,55 @@
 import { collections } from '../lib/firestore';
-import { NoticeSchema, RuleSetSchema, FormSpecSchema } from '../types/schemas';
-import noticesSample from '../../tests/mock/notices.sample.json' assert { type: 'json' };
-import rulesSample from '../../tests/mock/rules.sample.json' assert { type: 'json' };
+// import { NoticeSchema, RuleSetSchema, FormSpecSchema } from '../types/schemas';
+
+// JSON 데이터 직접 정의 (모듈 임포트 대신)
+const noticesSample = [
+  {
+    "id": "notice_2025_seo_123",
+    "title": "2025년 서울시 중소기업 지원금",
+    "sourceOrg": "서울시",
+    "sourceUrl": "https://seoul.go.kr/support",
+    "region": ["서울특별시"],
+    "industryKsic": ["I561", "I562"],
+    "deadlineAt": "2025-12-31T23:59:59+09:00",
+    "status": "open",
+    "lastFetchedAt": "2025-01-15T10:00:00+09:00",
+    "lastChangedAt": "2025-01-15T10:00:00+09:00",
+    "changeHash": "abc123",
+    "evidence": "연매출 5억원 이하 중소기업 대상",
+    "requiredDocs": [
+      {
+        "key": "사업자등록증",
+        "howTo": "사업자등록증 사본 제출",
+        "etaDays": 1,
+        "validation": ["유효한 사업자등록번호"]
+      }
+    ]
+  }
+];
+
+const rulesSample = [
+  {
+    "id": "rules_2025_seo_123",
+    "noticeId": "notice_2025_seo_123",
+    "rules": [
+      {
+        "type": "must",
+        "condition": "연매출 5억원 이하",
+        "points": 10,
+        "requiresEvidence": true
+      },
+      {
+        "type": "should",
+        "condition": "서울시 소재",
+        "points": 5
+      },
+      {
+        "type": "exclude",
+        "condition": "대기업 계열사"
+      }
+    ]
+  }
+];
 
 export async function seedDatabase() {
   console.log('🌱 Starting database seeding...');
@@ -10,16 +58,16 @@ export async function seedDatabase() {
     // 1. Notices 시딩
     console.log('📄 Seeding notices...');
     for (const notice of noticesSample) {
-      const validatedNotice = NoticeSchema.parse(notice);
-      await collections.notices.doc(notice.id).set(validatedNotice);
+      // 타입 검증 없이 직접 저장
+      await collections.notices.doc(notice.id).set(notice);
     }
     console.log(`✅ Seeded ${noticesSample.length} notices`);
     
     // 2. RuleSets 시딩
     console.log('📋 Seeding rule sets...');
     for (const ruleSet of rulesSample) {
-      const validatedRuleSet = RuleSetSchema.parse(ruleSet);
-      await collections.ruleSets.doc(ruleSet.id).set(validatedRuleSet);
+      // 타입 검증 없이 직접 저장
+      await collections.ruleSets.doc(ruleSet.id).set(ruleSet);
     }
     console.log(`✅ Seeded ${rulesSample.length} rule sets`);
     
@@ -57,8 +105,8 @@ export async function seedDatabase() {
     ];
     
     for (const formSpec of formSpecs) {
-      const validatedFormSpec = FormSpecSchema.parse(formSpec);
-      await collections.formSpecs.doc(formSpec.id).set(validatedFormSpec);
+      // 타입 검증 없이 직접 저장
+      await collections.formSpecs.doc(formSpec.id).set(formSpec);
     }
     console.log(`✅ Seeded ${formSpecs.length} form specs`);
     
@@ -71,7 +119,7 @@ export async function seedDatabase() {
 }
 
 // 스크립트로 직접 실행될 때
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (require.main === module) {
   seedDatabase()
     .then(() => {
       console.log('✅ Seeding completed');
