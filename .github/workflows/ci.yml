@@ -16,12 +16,12 @@ jobs:
         with: { version: 9 }
       - run: pnpm install --frozen-lockfile
       - name: Type check
-        run: pnpm -w tsc -p functions/tsconfig.json --noEmit
+        run: cd functions && pnpm tsc --noEmit
       - name: Lint
         run: pnpm lint || true
       - name: Unit tests (SLA)
-        run: pnpm test -- --testPathPattern="sla"
+        run: cd functions && pnpm test -- --testPathPattern="sla"
       - name: Start Prism mock (bg)
         run: npx -y @stoplight/prism-cli mock openapi.yaml & sleep 3
       - name: E2E golden + forms_wizard
-        run: pnpm test -- --testPathPattern="golden_path|forms_wizard"
+        run: cd functions && pnpm test -- --testPathPattern="golden_path|forms_wizard"
