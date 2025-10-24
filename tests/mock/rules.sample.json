@@ -1,0 +1,23 @@
+[
+  {
+    "id": "rules_2025_seo_123",
+    "noticeId": "notice_2025_seo_123",
+    "rules": [
+      {
+        "type": "must",
+        "condition": "연매출 5억원 이하",
+        "points": 10,
+        "requiresEvidence": true
+      },
+      {
+        "type": "should",
+        "condition": "서울시 소재",
+        "points": 5
+      },
+      {
+        "type": "exclude",
+        "condition": "대기업 계열사"
+      }
+    ]
+  }
+]

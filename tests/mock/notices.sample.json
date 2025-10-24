@@ -1,0 +1,24 @@
+[
+  {
+    "id": "notice_2025_seo_123",
+    "title": "2025년 서울시 중소기업 지원금",
+    "sourceOrg": "서울시",
+    "sourceUrl": "https://seoul.go.kr/support",
+    "region": ["서울특별시"],
+    "industryKsic": ["I561", "I562"],
+    "deadlineAt": "2025-12-31T23:59:59+09:00",
+    "status": "open",
+    "lastFetchedAt": "2025-01-15T10:00:00+09:00",
+    "lastChangedAt": "2025-01-15T10:00:00+09:00",
+    "changeHash": "abc123",
+    "evidence": "연매출 5억원 이하 중소기업 대상",
+    "requiredDocs": [
+      {
+        "key": "사업자등록증",
+        "howTo": "사업자등록증 사본 제출",
+        "etaDays": 1,
+        "validation": ["유효한 사업자등록번호"]
+      }
+    ]
+  }
+]

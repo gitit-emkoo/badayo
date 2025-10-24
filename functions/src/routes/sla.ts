@@ -1,11 +1,26 @@
-import { Router } from 'express';
+// Express 타입 정의 (Firebase Functions 환경용)
+interface Request {
+  query: any;
+  body: any;
+}
+
+interface Response {
+  status(code: number): Response;
+  json(data: any): void;
+}
+
+interface Router {
+  get(path: string, handler: (req: Request, res: Response) => void): void;
+  post(path: string, handler: (req: Request, res: Response) => void): void;
+}
+
+const router: Router = {} as Router;
+
 import { adminGuard } from '../middlewares/adminGuard';
 import { slaMonitoring } from '../services/sla';
 
-const router = Router();
-
 // 상태 배너 조회
-router.get('/v1/status/banner', async (req, res) => {
+router.get('/v1/status/banner', async (req: Request, res: Response) => {
   try {
     const metrics = slaMonitoring.getCurrentMetrics();
     const status = slaMonitoring.checkSLAStatus();
