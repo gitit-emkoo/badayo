@@ -1,0 +1,5 @@
+mock:
+  dynamic: true
+  errorIfForcedExampleNotProvided: false
+server:
+  cors: true

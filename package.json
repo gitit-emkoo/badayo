@@ -1,0 +1,38 @@
+{
+  "name": "support-coach-mvp-plus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext .ts,.tsx,.js",
+    "test": "node --test functions/src/tests/*.spec.ts",
+    "test:watch": "jest --watch",
+    "schema:validate": "node scripts/validate-schemas.js",
+    "openapi:lint": "spectral lint ../support-coach-mvp-kit/openapi.yaml || spectral lint ./openapi.yaml",
+    "build": "tsc",
+    "dev": "tsx watch functions/src/index.ts",
+    "mock:api": "prism mock ../support-coach-mvp-kit/openapi.yaml -p 4010 --cors --host 0.0.0.0",
+    "test:e2e": "cucumber-js ../support-coach-mvp-kit/tests/e2e --require tests/e2e/e2e-steps.cjs"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "@eslint/js": "^9.11.1",
+    "@stoplight/prism-cli": "^5.14.2",
+    "@stoplight/spectral-cli": "^6.11.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.9.1",
+    "ajv": "^8.17.1",
+    "eslint": "^9.11.1",
+    "globals": "^15.9.0",
+    "jest": "^30.2.0",
+    "jsonpath": "^1.1.1",
+    "node-fetch": "^3.3.2",
+    "ts-jest": "^29.4.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.5.0",
+    "firebase-functions": "^6.6.0",
+    "zod": "^4.1.12"
+  }
+}

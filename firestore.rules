@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Notices - 읽기 전용 (모든 인증된 사용자)
+    match /notices/{noticeId} {
+      allow read: if request.auth != null;
+    }
+    
+    // RuleSets - 읽기 전용 (모든 인증된 사용자)
+    match /ruleSets/{ruleSetId} {
+      allow read: if request.auth != null;
+    }
+    
+    // FormSpecs - 읽기 전용 (모든 인증된 사용자)
+    match /formSpecs/{formSpecId} {
+      allow read: if request.auth != null;
+    }
+    
+    // UserProfiles - 본인만 읽기/쓰기
+    match /userProfiles/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // UserNoticeMatches - 본인만 읽기/쓰기
+    match /userNoticeMatches/{matchId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+    }
+    
+    // UserTasks - 본인만 읽기/쓰기
+    match /userTasks/{taskId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+    }
+    
+    // UserDrafts - 본인만 읽기/쓰기
+    match /userDrafts/{draftId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+    }
+  }
+}
+
